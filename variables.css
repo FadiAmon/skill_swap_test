@@ -1,0 +1,77 @@
+:root {
+  /* --- Palette ------------------------------------------------------- */
+  --sky-blue: #6FB7E8;       /* primary - header, links, "learn" accents */
+  --sky-light: #EAF6FF;      /* page background */
+  --cloud-white: #FFFFFF;    /* cloud shapes, cards */
+  --sunset-coral: #FF8C69;   /* primary call-to-action accent */
+  --twilight-navy: #2D3A4F;  /* main text colour */
+  --mint-teach: #4FD6BC;     /* "I can teach" accent */
+  --lavender-learn: #B79CED; /* "I want to learn" accent */
+  --night-bg: #1B2A41;       /* night sky background */
+  --soft-shadow: rgba(45, 58, 79, 0.12);
+
+  /* --- Typography ------------------------------------------------------ */
+  --font-display: 'Baloo 2', 'Rubik', 'Cairo', sans-serif;
+  --font-body: 'Rubik', 'Cairo', sans-serif;
+
+  /* --- Layout ------------------------------------------------------------ */
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --max-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--sky-light);
+  color: var(--twilight-navy);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic gets a script that renders its glyphs more naturally */
+html[lang="ar"] body,
+html[lang="ar"] .display {
+  font-family: 'Cairo', 'Rubik', sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img, svg {
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

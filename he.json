@@ -1,0 +1,97 @@
+{
+  "appName": "SkillSwap",
+  "welcome": {
+    "subtitle": "תחליפו את מה שאתם יודעים במה שתרצו ללמוד."
+  },
+  "nav": {
+    "home": "בית",
+    "profile": "הפרופיל שלי",
+    "logout": "התנתקות",
+    "login": "התחברות"
+  },
+  "home": {
+    "tagline": "בחרו ענן והתחילו ללמוד",
+    "createPrivate": "יצירת חדר פרטי",
+    "createPrivateTopicLabel": "על מה תדברו?",
+    "createPrivateTopicPlaceholder": "לדוגמה: אסטרטגיית שחמט",
+    "create": "יצירה",
+    "cancel": "ביטול",
+    "joinPrivate": "הצטרפות עם קוד",
+    "joinPlaceholder": "הזינו קוד חדר",
+    "join": "הצטרפות",
+    "joinError": "לא נמצא חדר עם הקוד הזה.",
+    "privateRoomCreated": "החדר הפרטי שלכם מוכן!",
+    "shareLink": "שתפו את הקישור או הקוד עם החבר/ה שלכם:",
+    "copy": "העתקה",
+    "copied": "הועתק!",
+    "goToRoom": "מעבר לחדר",
+    "participants": "{n} לומדים כעת"
+  },
+  "rooms": {
+    "python": "יסודות פייתון",
+    "guitar": "שיעורי גיטרה",
+    "art": "אמנות דיגיטלית",
+    "math": "קסם המתמטיקה",
+    "webdesign": "עיצוב אתרים",
+    "robotics": "רובוטיקה",
+    "english": "שיחה באנגלית",
+    "music": "הפקת מוזיקה"
+  },
+  "room": {
+    "back": "חזרה",
+    "mute": "השתקה",
+    "unmute": "ביטול השתקה",
+    "micOn": "מיקרופון פעיל",
+    "micOff": "מיקרופון מושתק",
+    "you": "את/ה",
+    "chat": "צ'אט",
+    "chatPlaceholder": "כתבו משהו נחמד...",
+    "send": "שליחה",
+    "reactions": "תגובה",
+    "background": "שמיים",
+    "leave": "יציאה מהחדר",
+    "privateRoom": "חדר פרטי",
+    "copyLink": "העתקת קישור הזמנה",
+    "copyCode": "העתקת קוד",
+    "copied": "הועתק!",
+    "micPermission": "אפשרו גישה למיקרופון כדי לדבר בחדר.",
+    "joining": "נכנסים לענן..."
+  },
+  "background": {
+    "day": "שמיים ביום",
+    "sunset": "שקיעה",
+    "night": "שמיים בלילה",
+    "aurora": "זוהר צפוני",
+    "rainy": "יום גשום"
+  },
+  "auth": {
+    "loginTab": "התחברות",
+    "registerTab": "הרשמה",
+    "username": "שם משתמש",
+    "usernamePlaceholder": "איך לקרוא לכם?",
+    "email": "אימייל",
+    "emailPlaceholder": "you@example.com",
+    "password": "סיסמה",
+    "passwordPlaceholder": "לפחות 6 תווים",
+    "loginButton": "התחברות",
+    "registerButton": "יצירת חשבון",
+    "or": "או",
+    "googleButton": "המשך עם Google",
+    "googleNotConfigured": "ההתחברות עם Google עדיין לא הוגדרה בשרת זה.",
+    "invalidCredentials": "אימייל או סיסמה שגויים.",
+    "emailTaken": "כבר קיים חשבון עם האימייל הזה.",
+    "missingFields": "נא למלא את כל השדות.",
+    "registerSuccess": "החשבון נוצר! מעבירים אתכם פנימה..."
+  },
+  "profile": {
+    "title": "הפרופיל שלי",
+    "username": "שם משתמש",
+    "avatar": "אווטאר",
+    "wantToLearn": "מה אני רוצה ללמוד",
+    "canTeach": "מה אני יכול/ה ללמד",
+    "addPlaceholder": "הקלידו כישור ולחצו Enter",
+    "save": "שמירת שינויים",
+    "saved": "הפרופיל נשמר!",
+    "back": "חזרה לבית"
+  }
+}

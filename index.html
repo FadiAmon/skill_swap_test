@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Rubik:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/variables.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/clouds.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/index.html" class="brand">
+      <span class="brand-cloud">☁️</span>
+      <span data-i18n="appName">SkillSwap</span>
+    </a>
+
+    <div class="header-actions">
+      <select class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="he">עברית</option>
+        <option value="ar">العربية</option>
+      </select>
+      <a id="profile-link" class="avatar-button" href="/profile.html" data-i18n-aria-label="nav.profile">🙂</a>
+      <button id="logout-btn" class="btn btn-ghost" type="button" data-i18n="nav.logout">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="welcome-banner">
+      <h1 class="welcome-en">Welcome to SkillSwap!</h1>
+      <p class="welcome-subtitle" data-i18n="welcome.subtitle">Trade what you know for what you want to learn.</p>
+    </div>
+
+    <section class="private-room-bar">
+      <button id="create-private-btn" class="btn btn-primary" type="button" data-i18n="home.createPrivate">Create Private Room</button>
+
+      <form id="join-private-form" class="join-form">
+        <input id="join-code-input" type="text" maxlength="6" data-i18n-placeholder="home.joinPlaceholder" placeholder="Enter room code" />
+        <button class="btn btn-secondary" type="submit" data-i18n="home.join">Join</button>
+      </form>
+    </section>
+    <p id="join-error" class="error-text" style="text-align: center;" hidden data-i18n="home.joinError">We couldn't find a room with that code.</p>
+
+    <h2 class="page-tagline" data-i18n="home.tagline" style="text-align: center; font-family: var(--font-display);">Pick a cloud and start learning</h2>
+
+    <div id="rooms-grid" class="rooms-grid"></div>
+  </main>
+
+  <!-- Create private room modal -->
+  <div id="create-private-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2 data-i18n="home.createPrivate">Create Private Room</h2>
+
+      <form id="create-private-form">
+        <div class="field">
+          <label for="private-room-topic" data-i18n="home.createPrivateTopicLabel">What will you talk about?</label>
+          <input id="private-room-topic" type="text" maxlength="60" data-i18n-placeholder="home.createPrivateTopicPlaceholder" placeholder="e.g. Chess strategy" required />
+        </div>
+
+        <div class="modal-actions">
+          <button id="create-private-cancel" class="btn btn-ghost" type="button" data-i18n="home.cancel">Cancel</button>
+          <button class="btn btn-primary" type="submit" data-i18n="home.create">Create</button>
+        </div>
+      </form>
+
+      <div id="create-private-result" hidden>
+        <p class="success-text" data-i18n="home.privateRoomCreated">Your private room is ready!</p>
+        <p class="helper-text" data-i18n="home.shareLink">Share this link or code with your friend:</p>
+        <div class="share-row">
+          <input id="private-room-link" type="text" readonly />
+          <button id="copy-link-btn" class="btn btn-secondary" type="button" data-i18n="home.copy">Copy</button>
+        </div>
+        <div class="modal-actions">
+          <a id="go-to-room-btn" class="btn btn-primary" href="#" data-i18n="home.goToRoom">Go to Room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>

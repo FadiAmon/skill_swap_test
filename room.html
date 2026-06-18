@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Rubik:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/variables.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/room.css" />
+</head>
+<body>
+  <div class="room-page">
+    <div class="room-toolbar">
+      <a href="/index.html" class="btn btn-ghost" data-i18n="room.back">Back</a>
+
+      <div class="room-title">
+        <span id="room-icon">☁️</span>
+        <span id="room-name"></span>
+        <span id="private-badge" class="private-badge" hidden>🔒 <span data-i18n="room.privateRoom">Private room</span></span>
+      </div>
+
+      <div class="header-actions">
+        <select class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="he">עברית</option>
+          <option value="ar">العربية</option>
+        </select>
+        <a id="profile-link" class="avatar-button" href="/profile.html" data-i18n-aria-label="nav.profile">🙂</a>
+      </div>
+    </div>
+
+    <div id="private-link-bar" class="private-room-bar" hidden>
+      <span data-i18n="room.privateRoom">Private room</span>
+      <span class="share-row">
+        <span id="private-room-code" style="font-family: monospace; font-weight: 700; letter-spacing: 2px;"></span>
+        <button id="copy-room-code-btn" class="btn btn-secondary" type="button" data-i18n="room.copyCode">Copy code</button>
+      </span>
+      <span class="share-row">
+        <input id="private-room-link-input" type="text" readonly />
+        <button id="copy-room-link-btn" class="btn btn-secondary" type="button" data-i18n="room.copyLink">Copy invite link</button>
+      </span>
+    </div>
+
+    <div id="room-sky" class="room-sky sky-day">
+      <p id="mic-permission-notice" class="room-status" hidden data-i18n="room.micPermission">Allow microphone access to talk in this room.</p>
+
+      <div id="participant-cloud" class="participant-cloud"></div>
+
+      <div id="reaction-layer" class="reaction-layer"></div>
+    </div>
+
+    <div class="room-controls">
+      <button id="mic-btn" class="control-btn" type="button" aria-pressed="false">
+        <span id="mic-btn-icon">🎤</span>
+        <span id="mic-btn-label" class="control-label" data-i18n="room.mute">Mute</span>
+      </button>
+
+      <button id="reaction-btn" class="control-btn" type="button">
+        <span>😊</span>
+        <span class="control-label" data-i18n="room.reactions">React</span>
+      </button>
+
+      <button id="bg-btn" class="control-btn" type="button">
+        <span>🎨</span>
+        <span class="control-label" data-i18n="room.background">Sky</span>
+      </button>
+
+      <button id="chat-toggle-btn" class="control-btn" type="button">
+        <span>💬</span>
+        <span class="control-label" data-i18n="room.chat">Chat</span>
+      </button>
+
+      <button id="leave-btn" class="control-btn" type="button">
+        <span>🚪</span>
+        <span class="control-label" data-i18n="room.leave">Leave Room</span>
+      </button>
+
+      <div id="emoji-popover" class="popover emoji-popover" hidden>
+        <button type="button" data-emoji="😀">😀</button>
+        <button type="button" data-emoji="😂">😂</button>
+        <button type="button" data-emoji="❤️">❤️</button>
+        <button type="button" data-emoji="👍">👍</button>
+        <button type="button" data-emoji="🎉">🎉</button>
+        <button type="button" data-emoji="🤔">🤔</button>
+        <button type="button" data-emoji="👏">👏</button>
+        <button type="button" data-emoji="🔥">🔥</button>
+      </div>
+
+      <div id="bg-popover" class="popover bg-popover" hidden>
+        <button class="bg-option" type="button" data-theme="day">
+          <span class="bg-swatch swatch-day"></span>
+          <span data-i18n="background.day">Day Sky</span>
+        </button>
+        <button class="bg-option" type="button" data-theme="sunset">
+          <span class="bg-swatch swatch-sunset"></span>
+          <span data-i18n="background.sunset">Sunset</span>
+        </button>
+        <button class="bg-option" type="button" data-theme="night">
+          <span class="bg-swatch swatch-night"></span>
+          <span data-i18n="background.night">Night Sky</span>
+        </button>
+        <button class="bg-option" type="button" data-theme="aurora">
+          <span class="bg-swatch swatch-aurora"></span>
+          <span data-i18n="background.aurora">Aurora</span>
+        </button>
+        <button class="bg-option" type="button" data-theme="rainy">
+          <span class="bg-swatch swatch-rainy"></span>
+          <span data-i18n="background.rainy">Rainy Day</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="chat-panel" class="chat-panel">
+      <div class="chat-header">
+        <span data-i18n="room.chat">Chat</span>
+        <button id="chat-close-btn" class="btn btn-ghost btn-icon" type="button">✕</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" data-i18n-placeholder="room.chatPlaceholder" placeholder="Say something nice..." />
+        <button class="btn btn-primary" type="submit" data-i18n="room.send">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/webrtc.js"></script>
+  <script src="/room.js"></script>
+</body>
+</html>

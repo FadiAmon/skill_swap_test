@@ -1,0 +1,62 @@
+{
+  "users": [],
+  "rooms": [
+    {
+      "id": "python",
+      "icon": "🐍",
+      "color": "#6FB7E8",
+      "isPrivate": false,
+      "topicKey": "rooms.python"
+    },
+    {
+      "id": "guitar",
+      "icon": "🎸",
+      "color": "#FF8C69",
+      "isPrivate": false,
+      "topicKey": "rooms.guitar"
+    },
+    {
+      "id": "art",
+      "icon": "🎨",
+      "color": "#B79CED",
+      "isPrivate": false,
+      "topicKey": "rooms.art"
+    },
+    {
+      "id": "math",
+      "icon": "➗",
+      "color": "#6FE0C0",
+      "isPrivate": false,
+      "topicKey": "rooms.math"
+    },
+    {
+      "id": "webdesign",
+      "icon": "💻",
+      "color": "#6FB7E8",
+      "isPrivate": false,
+      "topicKey": "rooms.webdesign"
+    },
+    {
+      "id": "robotics",
+      "icon": "🤖",
+      "color": "#FF8C69",
+      "isPrivate": false,
+      "topicKey": "rooms.robotics"
+    },
+    {
+      "id": "english",
+      "icon": "💬",
+      "color": "#B79CED",
+      "isPrivate": false,
+      "topicKey": "rooms.english"
+    },
+    {
+      "id": "music",
+      "icon": "🎵",
+      "color": "#6FE0C0",
+      "isPrivate": false,
+      "topicKey": "rooms.music"
+    }
+  ],
+  "privateRooms": []
+}

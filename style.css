@@ -1,0 +1,269 @@
+/* === Header / nav ====================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(45, 58, 79, 0.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--twilight-navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-cloud {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* === Buttons ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--sunset-coral);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 140, 105, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ff7a51;
+}
+
+.btn-secondary {
+  background: var(--cloud-white);
+  color: var(--twilight-navy);
+  box-shadow: 0 4px 12px var(--soft-shadow);
+}
+
+.btn-secondary:hover {
+  background: #f3f8fd;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--twilight-navy);
+}
+
+.btn-ghost:hover {
+  background: rgba(45, 58, 79, 0.06);
+}
+
+.btn-icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* === Profile avatar button ============================================== */
+
+.avatar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sky-light);
+  border: 2px solid var(--sky-blue);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+/* === Language selector ================================================== */
+
+.lang-select {
+  appearance: none;
+  border: 1px solid rgba(45, 58, 79, 0.15);
+  background: var(--cloud-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%232D3A4F'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center / 12px;
+  border-radius: var(--radius-sm);
+  padding: 10px 32px 10px 14px;
+  font-size: 0.9rem;
+  color: var(--twilight-navy);
+  font-weight: 600;
+}
+
+html[dir="rtl"] .lang-select {
+  background-position: left 10px center;
+  padding: 10px 14px 10px 32px;
+}
+
+/* === Page container ====================================================== */
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* === Welcome banner (always shown in English, see room/index pages) ===== */
+
+.welcome-banner {
+  text-align: center;
+  margin: 28px auto 8px;
+}
+
+.welcome-banner .welcome-en {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--twilight-navy);
+  margin: 0;
+  /* This line is intentionally always English - see data-no-i18n */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.welcome-banner .welcome-subtitle {
+  margin: 6px 0 0;
+  color: #5a6b85;
+  font-size: 1rem;
+}
+
+/* === Modal ================================================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 42, 65, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--cloud-white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(27, 42, 65, 0.25);
+}
+
+.modal h2 {
+  margin-top: 0;
+  font-family: var(--font-display);
+}
+
+.modal .field {
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* === Form fields ============================================================ */
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(45, 58, 79, 0.18);
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--twilight-navy);
+}
+
+.field input:focus,
+.field textarea:focus,
+.lang-select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sky-blue);
+  outline-offset: 2px;
+}
+
+.share-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-row input {
+  flex: 1;
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+
+.helper-text {
+  font-size: 0.85rem;
+  color: #5a6b85;
+  margin-top: 8px;
+}
+
+.error-text {
+  color: #d8483a;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.success-text {
+  color: #2e9e6b;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}

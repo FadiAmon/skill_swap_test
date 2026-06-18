@@ -1,0 +1,420 @@
+.room-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.room-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--cloud-white);
+  flex-wrap: wrap;
+}
+
+.room-toolbar .room-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.private-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--lavender-learn);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* === The "sky" - main room area ========================================= */
+
+.room-sky {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 16px;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+/* Background themes, switchable via the "Sky" picker */
+.room-sky.sky-day {
+  background: linear-gradient(180deg, #8FCBF2 0%, #EAF6FF 100%);
+}
+
+.room-sky.sky-sunset {
+  background: linear-gradient(180deg, #FF9466 0%, #FFC98B 45%, #FFE7CE 100%);
+}
+
+.room-sky.sky-night {
+  background: linear-gradient(180deg, #0F1B30 0%, #2D3A4F 100%);
+  color: #fff;
+}
+
+.room-sky.sky-aurora {
+  background: linear-gradient(160deg, #1B2A41 0%, #2C5364 45%, #4FD6BC 100%);
+  color: #fff;
+}
+
+.room-sky.sky-rainy {
+  background: linear-gradient(180deg, #8593A6 0%, #C7D2DE 100%);
+}
+
+/* Twinkling stars for the night theme */
+.room-sky.sky-night::before,
+.room-sky.sky-aurora::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 50% 60%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 85% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 30% 80%, #fff, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Falling rain lines for the rainy theme */
+.room-sky.sky-rainy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+  animation: rain-fall 0.6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rain-fall {
+  from { background-position: 0 0; }
+  to { background-position: -40px 60px; }
+}
+
+/* === Participant cloud =================================================== */
+
+.participant-cloud {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 720px;
+  width: 100%;
+}
+
+.participant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.participant-avatar {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--cloud-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  border: 3px solid transparent;
+}
+
+.participant.is-you .participant-avatar {
+  border-color: var(--sunset-coral);
+}
+
+.participant-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mic-indicator {
+  position: absolute;
+  bottom: -4px;
+  inset-inline-end: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.mic-indicator.muted {
+  background: #ffe1da;
+}
+
+/* === Floating emoji reactions ============================================= */
+
+.reaction-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floating-emoji {
+  position: absolute;
+  bottom: 10%;
+  font-size: 2rem;
+  animation: float-up 2.4s ease-out forwards;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1);
+  }
+  100% {
+    transform: translateY(-220px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* === Bottom control bar ==================================================== */
+
+.room-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: var(--cloud-white);
+  position: relative;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: var(--sky-light);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 1.3rem;
+  min-width: 64px;
+  color: var(--twilight-navy);
+}
+
+.control-btn .control-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.control-btn.active,
+.control-btn[aria-pressed="true"] {
+  background: var(--sunset-coral);
+  color: #fff;
+}
+
+.control-btn.muted {
+  background: #ffe1da;
+  color: #c0492f;
+}
+
+/* === Popovers (emoji picker / background picker) ========================== */
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  background: var(--cloud-white);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 36px var(--soft-shadow);
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 260px;
+}
+
+.popover[hidden] {
+  display: none;
+}
+
+.popover.emoji-popover {
+  inset-inline-start: 16px;
+}
+
+.popover.bg-popover {
+  inset-inline-end: 16px;
+}
+
+.emoji-popover button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px;
+}
+
+.emoji-popover button:hover {
+  background: var(--sky-light);
+}
+
+.bg-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--twilight-navy);
+  width: 70px;
+}
+
+.bg-swatch {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+}
+
+.bg-option.selected .bg-swatch {
+  border-color: var(--sunset-coral);
+}
+
+.bg-swatch.swatch-day { background: linear-gradient(180deg, #8FCBF2, #EAF6FF); }
+.bg-swatch.swatch-sunset { background: linear-gradient(180deg, #FF9466, #FFE7CE); }
+.bg-swatch.swatch-night { background: linear-gradient(180deg, #0F1B30, #2D3A4F); }
+.bg-swatch.swatch-aurora { background: linear-gradient(160deg, #1B2A41, #4FD6BC); }
+.bg-swatch.swatch-rainy { background: linear-gradient(180deg, #8593A6, #C7D2DE); }
+
+/* === Chat panel ============================================================= */
+
+.chat-panel {
+  position: fixed;
+  inset-inline-end: 0;
+  top: 0;
+  bottom: 0;
+  width: min(340px, 100%);
+  background: var(--cloud-white);
+  box-shadow: -8px 0 24px var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 60;
+}
+
+html[dir="rtl"] .chat-panel {
+  transform: translateX(-100%);
+}
+
+.chat-panel.open {
+  transform: translateX(0);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(45, 58, 79, 0.08);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-message {
+  background: var(--sky-light);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  max-width: 85%;
+  align-self: flex-start;
+}
+
+.chat-message.own {
+  align-self: flex-end;
+  background: var(--sunset-coral);
+  color: #fff;
+}
+
+.chat-message .chat-author {
+  display: block;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+  opacity: 0.8;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(45, 58, 79, 0.08);
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(45, 58, 79, 0.18);
+  font-family: inherit;
+}
+
+/* === Misc ==================================================================== */
+
+.room-status {
+  text-align: center;
+  padding: 40px 16px;
+  color: #5a6b85;
+}
+
+@media (max-width: 600px) {
+  .participant-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+  }
+}

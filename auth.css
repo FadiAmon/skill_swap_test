@@ -1,0 +1,104 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  background: var(--cloud-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px var(--soft-shadow);
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.auth-card .welcome-en {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: #5a6b85;
+  margin: 0 0 24px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.auth-tabs {
+  display: flex;
+  background: var(--sky-light);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--twilight-navy);
+}
+
+.auth-tab.active {
+  background: var(--cloud-white);
+  box-shadow: 0 4px 10px var(--soft-shadow);
+}
+
+.auth-form {
+  text-align: start;
+}
+
+.auth-form .field {
+  margin-bottom: 14px;
+}
+
+.auth-form .btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  color: #8696b0;
+  font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(45, 58, 79, 0.12);
+}
+
+.google-btn {
+  width: 100%;
+  background: #fff;
+  color: var(--twilight-navy);
+  border: 1px solid rgba(45, 58, 79, 0.18);
+  box-shadow: none;
+}
+
+.google-btn:hover {
+  background: #f7f9fc;
+}
+
+.google-icon {
+  font-weight: 700;
+  font-family: 'Arial', sans-serif;
+}

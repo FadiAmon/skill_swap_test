@@ -1,0 +1,97 @@
+{
+  "appName": "SkillSwap",
+  "welcome": {
+    "subtitle": "Trade what you know for what you want to learn."
+  },
+  "nav": {
+    "home": "Home",
+    "profile": "My Profile",
+    "logout": "Log Out",
+    "login": "Log In"
+  },
+  "home": {
+    "tagline": "Pick a cloud and start learning",
+    "createPrivate": "Create Private Room",
+    "createPrivateTopicLabel": "What will you talk about?",
+    "createPrivateTopicPlaceholder": "e.g. Chess strategy",
+    "create": "Create",
+    "cancel": "Cancel",
+    "joinPrivate": "Join with a Code",
+    "joinPlaceholder": "Enter room code",
+    "join": "Join",
+    "joinError": "We couldn't find a room with that code.",
+    "privateRoomCreated": "Your private room is ready!",
+    "shareLink": "Share this link or code with your friend:",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "goToRoom": "Go to Room",
+    "participants": "{n} learning now"
+  },
+  "rooms": {
+    "python": "Python Basics",
+    "guitar": "Guitar Lessons",
+    "art": "Digital Art",
+    "math": "Math Magic",
+    "webdesign": "Web Design",
+    "robotics": "Robotics",
+    "english": "English Chat",
+    "music": "Music Beats"
+  },
+  "room": {
+    "back": "Back",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "micOn": "Mic on",
+    "micOff": "Mic muted",
+    "you": "You",
+    "chat": "Chat",
+    "chatPlaceholder": "Say something nice...",
+    "send": "Send",
+    "reactions": "React",
+    "background": "Sky",
+    "leave": "Leave Room",
+    "privateRoom": "Private room",
+    "copyLink": "Copy invite link",
+    "copyCode": "Copy code",
+    "copied": "Copied!",
+    "micPermission": "Allow microphone access to talk in this room.",
+    "joining": "Joining the cloud..."
+  },
+  "background": {
+    "day": "Day Sky",
+    "sunset": "Sunset",
+    "night": "Night Sky",
+    "aurora": "Aurora",
+    "rainy": "Rainy Day"
+  },
+  "auth": {
+    "loginTab": "Log In",
+    "registerTab": "Sign Up",
+    "username": "Username",
+    "usernamePlaceholder": "What should we call you?",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 6 characters",
+    "loginButton": "Log In",
+    "registerButton": "Create Account",
+    "or": "or",
+    "googleButton": "Continue with Google",
+    "googleNotConfigured": "Google sign-in isn't set up on this server yet.",
+    "invalidCredentials": "Email or password is incorrect.",
+    "emailTaken": "An account with this email already exists.",
+    "missingFields": "Please fill in all fields.",
+    "registerSuccess": "Account created! Taking you in..."
+  },
+  "profile": {
+    "title": "My Profile",
+    "username": "Username",
+    "avatar": "Avatar",
+    "wantToLearn": "What I want to learn",
+    "canTeach": "What I can teach",
+    "addPlaceholder": "Type a skill and press Enter",
+    "save": "Save Changes",
+    "saved": "Profile saved!",
+    "back": "Back to Home"
+  }
+}

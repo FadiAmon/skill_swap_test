@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Rubik:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/variables.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/profile.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/index.html" class="brand">
+      <span class="brand-cloud">☁️</span>
+      <span data-i18n="appName">SkillSwap</span>
+    </a>
+
+    <div class="header-actions">
+      <select class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="he">עברית</option>
+        <option value="ar">العربية</option>
+      </select>
+      <a id="profile-link" class="avatar-button" href="/profile.html" data-i18n-aria-label="nav.profile">🙂</a>
+      <button id="logout-btn" class="btn btn-ghost" type="button" data-i18n="nav.logout">Log Out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="profile-card">
+      <h1 data-i18n="profile.title">My Profile</h1>
+
+      <form id="profile-form">
+        <div class="field">
+          <label data-i18n="profile.avatar">Avatar</label>
+          <div id="avatar-picker" class="avatar-picker"></div>
+        </div>
+
+        <div class="field">
+          <label for="profile-username" data-i18n="profile.username">Username</label>
+          <input id="profile-username" type="text" maxlength="40" required />
+        </div>
+
+        <div class="skills-section learn">
+          <h2 data-i18n="profile.wantToLearn">What I want to learn</h2>
+          <div id="learn-tags" class="tag-list"></div>
+          <input id="learn-input" type="text" maxlength="30" data-i18n-placeholder="profile.addPlaceholder" placeholder="Type a skill and press Enter" />
+        </div>
+
+        <div class="skills-section teach">
+          <h2 data-i18n="profile.canTeach">What I can teach</h2>
+          <div id="teach-tags" class="tag-list"></div>
+          <input id="teach-input" type="text" maxlength="30" data-i18n-placeholder="profile.addPlaceholder" placeholder="Type a skill and press Enter" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" data-i18n="profile.save">Save Changes</button>
+          <a class="btn btn-ghost" href="/index.html" data-i18n="profile.back">Back to Home</a>
+          <span id="profile-saved" class="success-text" hidden data-i18n="profile.saved">Profile saved!</span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/i18n.js"></script>
+  <script src="/profile.js"></script>
+</body>
+</html>
